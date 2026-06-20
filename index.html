@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>JavaScript Assignment</title>
+</head>
+<body>
+
+    <h1>JavaScript Assignment Solutions</h1>
+    <p>Open the browser console (F12) to view the results.</p>
+
+    <script>
+
+        // ==========================================
+        // LEVEL 1: BITWISE OPERATIONS
+        // ==========================================
+
+        function bitwiseAND(a, b) {
+            return a & b;
+        }
+
+        function bitwiseOR(a, b) {
+            return a | b;
+        }
+
+        function bitwiseXOR(a, b) {
+            return a ^ b;
+        }
+
+        console.log("LEVEL 1");
+        console.log("bitwiseAND(7, 12) =", bitwiseAND(7, 12)); // 4
+        console.log("bitwiseOR(7, 12) =", bitwiseOR(7, 12));   // 15
+        console.log("bitwiseXOR(7, 12) =", bitwiseXOR(7, 12)); // 11
+
+
+        // ==========================================
+        // LEVEL 2: A REDUNDANT FUNCTION
+        // ==========================================
+
+        function redundant(str) {
+            return function () {
+                return str;
+            };
+        }
+
+        const f1 = redundant("apple");
+        const f2 = redundant("pear");
+        const f3 = redundant("");
+
+        console.log("\nLEVEL 2");
+        console.log(f1()); // apple
+        console.log(f2()); // pear
+        console.log(f3()); // ""
+
+
+        // ==========================================
+        // LEVEL 3: GET NOTES DISTRIBUTION
+        // ==========================================
+
+        function getNotesDistribution(students) {
+
+            let allNotes = students.flatMap(student => student.notes);
+
+            let validNotes = allNotes.filter(note =>
+                note >= 1 && note <= 5
+            );
+
+            return validNotes.reduce((distribution, note) => {
+
+                if (distribution[note]) {
+                    distribution[note]++;
+                } else {
+                    distribution[note] = 1;
+                }
+
+                return distribution;
+
+            }, {});
+        }
+
+        const students = [
+            {
+                name: "Steve",
+                notes: [5, 5, 3, -1, 6]
+            },
+            {
+                name: "John",
+                notes: [3, 2, 5, 0, -3]
+            }
+        ];
+
+        console.log("\nLEVEL 3");
+        console.log(getNotesDistribution(students));
+
+        /*
+        Expected Output:
+        {
+            5: 3,
+            3: 2,
+            2: 1
+        }
+        */
+
+    </script>
+
+</body>
+</html>
